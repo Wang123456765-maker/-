@@ -1,0 +1,27 @@
+/* 会议数据筛选器样式 */
+
+.meeting-data-filter-drawer .ant-drawer-body {
+  padding: 16px;
+}
+
+.meeting-data-filter-drawer .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.active-filters-section {
+  margin-top: 24px;
+  padding: 16px;
+  background: var(--background-color, #f5f5f5);
+  border-radius: var(--border-radius-md, 8px);
+}
+
+.active-filters-section .ant-divider {
+  margin: 0 0 12px 0;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .meeting-data-filter-drawer {
+    width: 100% !important;
+  }
+}

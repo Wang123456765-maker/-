@@ -1,0 +1,47 @@
+.step-booking-form {
+  min-height: 400px;
+}
+
+.step-booking-form .ant-steps {
+  margin-bottom: 24px;
+}
+
+.step-booking-form .ant-form-item {
+  margin-bottom: 20px;
+}
+
+.step-booking-form .ant-alert {
+  margin-bottom: 16px;
+}
+
+/* 冲突警告特殊样式 */
+.step-booking-form .ant-alert-error {
+  border-left: 4px solid #ff4d4f;
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* 预览卡片样式 */
+.step-booking-form .ant-card-small .ant-card-body {
+  padding: 12px;
+}
+
+/* 会议室选项样式 */
+.step-booking-form .ant-select-item-option-content {
+  width: 100%;
+}
+
+/* 步骤动画 */
+.step-booking-form form > div {
+  min-height: 300px;
+}
+
+/* 按钮组样式 */
+.step-booking-form .ant-space {
+  width: auto;
+}

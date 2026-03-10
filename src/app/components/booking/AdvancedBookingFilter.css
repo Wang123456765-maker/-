@@ -1,0 +1,38 @@
+.advanced-booking-filter {
+  padding: 16px;
+}
+
+.filter-presets {
+  padding: 12px;
+  background: var(--background-color, #fafafa);
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #e8e8e8);
+}
+
+.advanced-booking-filter .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.advanced-booking-filter .ant-checkbox-group {
+  width: 100%;
+}
+
+.advanced-booking-filter .ant-checkbox-wrapper {
+  margin-left: 0;
+  margin-right: 16px;
+}
+
+/* 冲突警告样式 */
+.advanced-booking-filter .ant-alert-error {
+  border-left: 4px solid #ff4d4f;
+}
+
+/* 快捷时间按钮组 */
+.advanced-booking-filter .ant-space-item button {
+  transition: all 0.3s ease;
+}
+
+.advanced-booking-filter .ant-space-item button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}

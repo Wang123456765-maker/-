@@ -1,0 +1,208 @@
+/* 会议指标卡片样式 */
+
+.meeting-metric-card {
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.meeting-metric-card.clickable {
+  cursor: pointer;
+}
+
+.meeting-metric-card.clickable:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* 加载状态 */
+.metric-loading {
+  padding: 16px;
+}
+
+/* 错误状态 */
+.metric-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.error-message {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.retry-button {
+  margin-top: 16px;
+  padding: 6px 16px;
+  background: var(--brand-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.retry-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* 空状态 */
+.metric-empty {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 正常内容 */
+.metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.metric-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metric-title {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.metric-tooltip-icon {
+  color: var(--text-disabled);
+  cursor: help;
+  font-size: 12px;
+}
+
+.metric-icon {
+  font-size: 24px;
+  opacity: 0.3;
+}
+
+.metric-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.metric-value-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.metric-value-wrapper:hover {
+  opacity: 0.8;
+}
+
+.metric-value {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+.metric-unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.metric-trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 4px;
+}
+
+.trend-value {
+  font-size: 12px;
+}
+
+.metric-description {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.metric-mini-chart {
+  height: 60px;
+  margin-top: 8px;
+}
+
+.metric-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .metric-value {
+    font-size: 24px;
+  }
+  
+  .metric-mini-chart {
+    height: 40px;
+  }
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .metric-trend {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+  .meeting-metric-card {
+    border: 2px solid currentColor;
+  }
+  
+  .metric-trend {
+    border: 1px solid currentColor;
+  }
+}
+
+/* 动画 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.metric-value.animating {
+  animation: pulse 0.5s ease-in-out;
+}

@@ -1,0 +1,46 @@
+/* 时间范围选择器样式 */
+
+.time-range-selector {
+  display: inline-flex;
+}
+
+.time-range-advanced-card {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* 快捷选择面板 */
+.time-quick-panel {
+  width: 100%;
+}
+
+.quick-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.quick-option-btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* 相对时间面板 */
+.time-relative-panel {
+  width: 100%;
+}
+
+/* 对比面板 */
+.time-comparison-panel {
+  width: 100%;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .time-range-advanced-card {
+    width: 280px !important;
+  }
+  
+  .quick-options-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

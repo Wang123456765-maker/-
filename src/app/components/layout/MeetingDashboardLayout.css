@@ -1,0 +1,209 @@
+/* 会议数据中台布局样式 */
+
+.meeting-dashboard-layout {
+  position: relative;
+  background: var(--dashboard-bg, #f5f5f5);
+  min-height: 100vh;
+}
+
+/* 网格项基础样式 */
+.meeting-dashboard-grid-item {
+  position: relative;
+  background: var(--card-bg, #fff);
+  border-radius: var(--border-radius-lg, 12px);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.08));
+  transition: all 0.3s ease;
+}
+
+.meeting-dashboard-grid-item:hover {
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(0, 0, 0, 0.12));
+  transform: translateY(-2px);
+}
+
+/* 高管视图特定样式 */
+.meeting-dashboard-layout--executive .meeting-dashboard-grid-item {
+  padding: 20px;
+}
+
+.meeting-dashboard-layout--executive {
+  gap: 24px;
+}
+
+/* 运营视图特定样式 */
+.meeting-dashboard-layout--operator .meeting-dashboard-grid-item {
+  padding: 16px;
+}
+
+.meeting-dashboard-layout--operator {
+  gap: 16px;
+}
+
+/* 演示模式特定样式 */
+.meeting-dashboard-layout--presentation .meeting-dashboard-grid-item {
+  padding: 32px;
+  font-size: 1.2em;
+}
+
+.meeting-dashboard-layout--presentation {
+  gap: 32px;
+  background: var(--dashboard-presentation-bg, #0a0e27);
+}
+
+/* 移动模式特定样式 */
+.meeting-dashboard-layout--mobile {
+  gap: 12px;
+  padding: 12px;
+}
+
+.meeting-dashboard-layout--mobile .meeting-dashboard-grid-item {
+  padding: 12px;
+}
+
+/* 布局调试信息 */
+.layout-debug-info {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.layout-debug-info div {
+  margin: 2px 0;
+}
+
+/* 布局模式切换器 */
+.layout-mode-switcher {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--card-bg, #fff);
+  border-radius: var(--border-radius-md, 8px);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.08));
+}
+
+.mode-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border-color, #e8e8e8);
+  border-radius: var(--border-radius-sm, 6px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.mode-button:hover {
+  background: var(--hover-bg, #f5f5f5);
+  border-color: var(--primary-color, #1890ff);
+}
+
+.mode-button.active {
+  background: var(--primary-color, #1890ff);
+  border-color: var(--primary-color, #1890ff);
+  color: #fff;
+}
+
+.mode-icon {
+  font-size: 16px;
+}
+
+.mode-label {
+  font-weight: 500;
+}
+
+/* 响应式断点样式 */
+
+/* 超大屏（4K/8K） */
+@media (min-width: 3840px) {
+  .meeting-dashboard-layout {
+    font-size: 1.5em;
+  }
+}
+
+/* 大桌面（2K） */
+@media (min-width: 2560px) and (max-width: 3839px) {
+  .meeting-dashboard-layout {
+    font-size: 1.2em;
+  }
+}
+
+/* 桌面 */
+@media (min-width: 1200px) and (max-width: 2559px) {
+  .meeting-dashboard-layout {
+    font-size: 1em;
+  }
+}
+
+/* 平板横屏 */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .meeting-dashboard-layout {
+    padding: 16px;
+  }
+  
+  .meeting-dashboard-grid-item {
+    padding: 12px;
+  }
+}
+
+/* 平板竖屏 */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: portrait) {
+  .meeting-dashboard-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 手机 */
+@media (max-width: 767px) {
+  .meeting-dashboard-layout {
+    grid-template-columns: 1fr !important;
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .meeting-dashboard-grid-item {
+    padding: 12px;
+    min-height: 150px !important;
+  }
+  
+  .layout-debug-info {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+  
+  .layout-mode-switcher {
+    flex-direction: column;
+  }
+  
+  .mode-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  .layout-debug-info,
+  .layout-mode-switcher {
+    display: none;
+  }
+  
+  .meeting-dashboard-layout {
+    background: #fff;
+  }
+  
+  .meeting-dashboard-grid-item {
+    box-shadow: none;
+    border: 1px solid #e8e8e8;
+    break-inside: avoid;
+  }
+}
